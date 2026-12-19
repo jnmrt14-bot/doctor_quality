@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doctor-quality/schemas/requirements-file.schema.json",
+  "title": "Requirements file",
+  "type": "object",
+  "required": ["requirements"],
+  "properties": {
+    "requirements": { "type": "array", "items": { "$ref": "requirement.schema.json" } }
+  },
+  "additionalProperties": false
+}

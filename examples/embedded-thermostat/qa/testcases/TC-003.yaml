@@ -1,0 +1,20 @@
+id: TC-003
+title: Heater turns off on sensor open-circuit
+status: draft
+traces_to: [US-002/AC-1]
+type: functional
+priority: high
+level: system
+automatable: true
+tags: [hil, safety]
+preconditions:
+  - Device is powered and connected over serial
+  - Bench relay can disconnect the sensor
+  - Setpoint is above ambient so the heater is on
+steps:
+  - action: Open the sensor circuit with the bench relay
+    expected: Within 2 seconds, STATUS reports heater OFF and SENSOR_FAULT
+  - action: Close the sensor circuit
+    expected: STATUS no longer reports SENSOR_FAULT after the device recovers
+postconditions:
+  - Sensor reconnected

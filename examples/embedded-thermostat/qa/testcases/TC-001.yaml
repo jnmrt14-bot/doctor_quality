@@ -1,0 +1,20 @@
+id: TC-001
+title: Accept setpoints at the range boundaries
+status: approved
+traces_to: [US-001/AC-1]
+type: boundary
+priority: high
+level: system
+automatable: true
+tags: [hil]
+preconditions:
+  - Device is powered and connected over serial
+test_data:
+  setpoint_c: [10.0, 10.5, 29.5, 30.0]
+steps:
+  - action: Send SET {setpoint_c}
+    expected: Device replies OK
+  - action: Send GET setpoint
+    expected: Device replies with {setpoint_c}
+postconditions:
+  - Setpoint restored to 21.0 °C

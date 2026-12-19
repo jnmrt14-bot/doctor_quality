@@ -1,0 +1,14 @@
+id: TC-102
+title: Empty title is rejected
+status: approved
+traces_to: [US-101/AC-2]
+type: negative
+priority: medium
+level: system
+automatable: true
+tags: [ui]
+preconditions:
+  - Signed in as a test user with an empty task list
+steps:
+  - action: Focus the "New task" box and press Enter without typing
+    expected: No task is added and "Title is required" is shown

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doctor-quality/schemas/story.schema.json",
+  "title": "User story",
+  "type": "object",
+  "required": ["id", "title", "status", "traces_to", "as_a", "i_want", "so_that", "acceptance_criteria"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "title": { "type": "string" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "traces_to": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "as_a": { "type": "string" },
+    "i_want": { "type": "string" },
+    "so_that": { "type": "string" },
+    "acceptance_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "given", "when", "then"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^AC-\\d+$" },
+          "given": { "type": "string" },
+          "when": { "type": "string" },
+          "then": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "notes": { "type": "string" },
+    "review": { "$ref": "common.schema.json#/$defs/review" },
+    "generated": { "$ref": "common.schema.json#/$defs/generated" }
+  },
+  "additionalProperties": false
+}

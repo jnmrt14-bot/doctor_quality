@@ -1,0 +1,16 @@
+id: TC-101
+title: Add tasks with titles at the length limits
+status: approved
+traces_to: [US-101/AC-1]
+type: boundary
+priority: high
+level: system
+automatable: true
+tags: [ui]
+preconditions:
+  - Signed in as a test user with an empty task list
+test_data:
+  title_length: [1, 200]
+steps:
+  - action: Type a title of {title_length} characters in the "New task" box and press Enter
+    expected: The task appears at the top of the list with the full title

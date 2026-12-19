@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doctor-quality/schemas/common.schema.json",
+  "$defs": {
+    "status": { "enum": ["draft", "approved", "rejected", "obsolete"] },
+    "priority": { "enum": ["high", "medium", "low"] },
+    "id": { "type": "string", "minLength": 1 },
+    "review": {
+      "type": "object",
+      "properties": {
+        "by": { "type": "string" },
+        "at": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "generated": {
+      "type": "object",
+      "properties": {
+        "by": { "type": "string" },
+        "at": { "type": "string", "format": "date-time" },
+        "model": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

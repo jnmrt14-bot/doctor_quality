@@ -1,0 +1,12 @@
+id: US-002
+title: Stay safe when the sensor fails
+status: draft
+traces_to: [REQ-004]
+as_a: homeowner
+i_want: the heater to turn off if the thermostat cannot read the temperature
+so_that: the room never overheats because of a broken sensor
+acceptance_criteria:
+  - id: AC-1
+    given: the heater is on
+    when: the sensor reads open-circuit or short-circuit
+    then: the heater turns off within 2 seconds and the status is SENSOR_FAULT

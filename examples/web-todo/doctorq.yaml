@@ -1,0 +1,14 @@
+version: 1
+project:
+  name: Todo web app
+  product_type: web
+  description: Single-page to-do app at http://localhost:3000 with email and password sign-in.
+generation:
+  provider: anthropic
+  model: claude-sonnet-5-5
+  testcase_types: [functional, negative, boundary, usability]
+adapters:
+  - name: playwright-ts
+    output: qa/automation/playwright
+    options:
+      base_url: http://localhost:3000

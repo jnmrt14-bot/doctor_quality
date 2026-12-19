@@ -1,0 +1,19 @@
+id: TC-002
+title: Reject setpoints outside the range and keep the previous one
+status: approved
+traces_to: [US-001/AC-2]
+type: negative
+priority: high
+level: system
+automatable: true
+tags: [hil]
+preconditions:
+  - Device is powered and connected over serial
+  - Setpoint is 21.0 °C
+test_data:
+  setpoint_c: [9.5, 30.5, -40.0, 100.0]
+steps:
+  - action: Send SET {setpoint_c}
+    expected: Device replies ERR RANGE
+  - action: Send GET setpoint
+    expected: Device replies with 21.0

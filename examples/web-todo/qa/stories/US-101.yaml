@@ -1,0 +1,16 @@
+id: US-101
+title: Add a task to my list
+status: approved
+traces_to: [REQ-102]
+as_a: signed-in user
+i_want: to add a task with a short title
+so_that: I can keep track of what I need to do
+acceptance_criteria:
+  - id: AC-1
+    given: I am signed in and on my task list
+    when: I type a title of 1 to 200 characters and press Enter
+    then: the task appears at the top of my list
+  - id: AC-2
+    given: I am signed in and on my task list
+    when: I press Enter with an empty title
+    then: no task is added and I see "Title is required"

@@ -1,0 +1,13 @@
+id: TC-103
+title: Done tasks are easy to tell apart
+status: draft
+traces_to: [REQ-103]
+type: usability
+priority: low
+level: acceptance
+automatable: false
+preconditions:
+  - Signed in with at least three tasks, one marked done
+steps:
+  - action: Look at the task list on a phone-sized screen
+    expected: The done task is clearly distinguishable and readable at a glance

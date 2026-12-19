@@ -1,0 +1,21 @@
+requirements:
+  - id: REQ-001
+    title: Setpoint range
+    kind: functional
+    priority: high
+    text: The user shall be able to set a target temperature between 10.0 °C and 30.0 °C in 0.5 °C steps.
+  - id: REQ-002
+    title: Reject out-of-range setpoints
+    kind: functional
+    priority: high
+    text: The controller shall reject a setpoint outside 10.0 to 30.0 °C, keep the previous setpoint, and report an error.
+  - id: REQ-003
+    title: Temperature hold
+    kind: non-functional
+    priority: high
+    text: The controller shall keep the measured temperature within ±0.5 °C of the setpoint once stable.
+  - id: REQ-004
+    title: Sensor failure safe state
+    kind: functional
+    priority: high
+    text: If the temperature sensor reads open-circuit or short-circuit, the controller shall turn the heater off within 2 seconds and report a SENSOR_FAULT status.

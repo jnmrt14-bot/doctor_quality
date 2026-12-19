@@ -1,0 +1,16 @@
+id: US-001
+title: Set a target temperature
+status: approved
+traces_to: [REQ-001, REQ-002]
+as_a: homeowner
+i_want: to set the temperature I want the room to be
+so_that: the thermostat heats the room to that temperature
+acceptance_criteria:
+  - id: AC-1
+    given: the thermostat is running
+    when: I set a setpoint between 10.0 °C and 30.0 °C in 0.5 °C steps
+    then: the thermostat accepts it and reports it back
+  - id: AC-2
+    given: the setpoint is 21.0 °C
+    when: I try to set a setpoint below 10.0 °C or above 30.0 °C
+    then: the thermostat reports an error and the setpoint stays at 21.0 °C

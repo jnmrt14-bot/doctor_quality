@@ -1,0 +1,17 @@
+version: 1
+project:
+  name: Thermostat controller
+  product_type: embedded
+  description: >
+    Wall-mounted thermostat. The test bench talks to it over USB serial at
+    115200 baud using a line-based command protocol (SET, GET, STATUS).
+generation:
+  provider: anthropic
+  model: claude-sonnet-5-5
+  testcase_types: [functional, negative, boundary]
+adapters:
+  - name: pytest
+    output: qa/automation/pytest
+    support_modules: [tests/support/device.py]
+    options:
+      markers: [hil]

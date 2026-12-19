@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doctor-quality/schemas/requirement.schema.json",
+  "title": "Requirement",
+  "type": "object",
+  "required": ["id", "title", "text"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "title": { "type": "string" },
+    "kind": { "enum": ["functional", "non-functional", "constraint", "user-need"], "default": "functional" },
+    "priority": { "$ref": "common.schema.json#/$defs/priority" },
+    "text": { "type": "string" },
+    "rationale": { "type": "string" },
+    "source": { "type": "string" }
+  },
+  "additionalProperties": false
+}
